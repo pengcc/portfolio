@@ -4,16 +4,17 @@ Public, static-first home for small, practical web-development demos.
 
 ## Status
 
-Four live browser-based demos are available:
+Five live browser-based demos are available:
 
 - [JSON → CSV Converter](https://portfolio-rjm.pages.dev/demos/json-csv/) — flat JSON conversion with preview, copy and download.
 - [Shopify CSV Validator](https://portfolio-rjm.pages.dev/demos/shopify-csv/) — focused product CSV checks before import, not complete Shopify compatibility validation.
 - [Mobile Checkout](https://portfolio-rjm.pages.dev/demos/mobile-checkout/) — mock-only checkout interactions with quantities, delivery/pickup, promo codes and form validation; no real orders or payments.
 - [Pagination & Duplicate Data Fixer](https://portfolio-rjm.pages.dev/demos/pagination-fixer/) — synthetic paginated products with overlapping records, rapid refreshes, stale and out-of-order responses; compare naive append behavior with a guarded, ID-deduplicated list. This URL becomes available only after authorized publication.
+- [Webhook Hub Dashboard](https://portfolio-rjm.pages.dev/demos/webhook-hub/) — read-only dashboard for a webhook receiver (event status, processing time, dead letters) fed by a public read-only API, with a static snapshot when the API is unreachable. All data is simulated. The live path also needs the API host to allow this site's origin via CORS; until then the page shows the snapshot. This URL becomes available only after authorized publication.
 
 ## Tech stack
 
-- React + TypeScript with Vite, producing a static `dist/` output; no server or database.
+- React + TypeScript with Vite, producing a static `dist/` output; no server or database of its own. The Webhook Hub demo reads a separate public, read-only API from the browser (no keys; see `src/demos/webhook-hub/api.ts`); `VITE_WEBHOOK_HUB_API` can point a local dev server at another instance.
 - pnpm 11.26.0 and Node.js 24.
 - Biome for formatting and lint checks, Vitest for tests, GitHub Actions for PR checks.
 

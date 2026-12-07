@@ -19,3 +19,10 @@ Record accepted, persistent project decisions only. Revisit them when the owner 
 - **Decision:** Start with a minimal Vite + React + TypeScript static build and minimal Biome, Vitest, and CI tooling.
 - **Reason:** Provide a working baseline for future demos without committing to a full site design or server framework.
 - **Boundary:** The visual shell is not the final brand; Astro can be evaluated later if the content-first site benefits from it. Demo migrations are separate changes.
+
+## 2026-12-07: Webhook Hub dashboard reads a public API from the browser
+
+- **Decision:** The `webhook-hub` demo calls the separately hosted, read-only, unauthenticated webhook-hub API directly from the browser and falls back to a committed static snapshot of synthetic data when the API is unreachable. Portfolio stays a static site.
+- **Reason:** Shows a real service without adding a server, secret or proxy to this repository, and the page never goes blank if the VPS is down.
+- **Boundary:** Read-only; no keys, writes, replays or deletes. Browser access depends on the API host allowing the deployed origin via CORS (owned in the webhook-hub repository). Polling stays within the API's 60 requests/minute/IP limit. Production publication still needs separate authorization.
+

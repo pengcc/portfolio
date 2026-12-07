@@ -66,4 +66,13 @@ export const demoCatalog: readonly Demo[] = [
     href: '/demos/pagination-fixer/',
     sourceHref: 'https://github.com/pengcc/portfolio/tree/main/src/demos/pagination-fixer',
   },
+  {
+    slug: 'webhook-hub',
+    title: 'Webhook Hub Dashboard',
+    description:
+      'Read-only dashboard for a webhook receiver: event status, processing time and dead letters, with a saved snapshot if the live API is unreachable.',
+    status: 'live',
+    href: '/demos/webhook-hub/',
+    sourceHref: 'https://github.com/pengcc/portfolio/tree/main/src/demos/webhook-hub',
+  },
 ];
